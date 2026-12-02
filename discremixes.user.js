@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Remix Lister for Discogs
+// @name         Remix Indexer for Discogs
 // @namespace    http://tampermonkey.net/
-// @version      2026-09-16
+// @version      2026-12-02
 // @description  Lists distinct mixes/remixes of a Discogs master release.
 // @author       splatert
 // @match        https://www.discogs.com/master/*
@@ -9,6 +9,8 @@
 // @grant        none
 // ==/UserScript==
 
+
+var authToken = 'YOUR_ACCESS_TOKEN';
 
 
 
@@ -140,6 +142,7 @@ function getReleases2() {
 
         const xml = new XMLHttpRequest();
         xml.open('GET', 'https://api.discogs.com/masters/'+masterID+'/versions', false);
+        xml.setRequestHeader('Authorization', 'Discogs token='+authToken);
         xml.send();
 
         console.log('Getting Discogs Master release...');
@@ -155,6 +158,7 @@ function getReleases2() {
                 console.log('Getting Discogs Releases...');
 
                 xml.open('GET', ver['resource_url'], false);
+                xml.setRequestHeader('Authorization', 'Discogs token='+authToken);
                 xml.send();
 
                 if (xml.status == 200) {
